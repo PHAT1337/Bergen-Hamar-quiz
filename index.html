@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102331">
+<meta name="description" content="20 krevende spørsmål om Bergen og Hamar – historie, handel, middelalder, geografi og lokal kultur.">
+<title>Bergen & Hamar – den lokale ekspertprøven</title>
+<style>
+:root{--bg:#091722;--gold:#f0cb82;--cream:#fff7e8;--muted:#bdcbd0;--line:#526a70}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:radial-gradient(ellipse at top,#244957,#091722 68%);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:850px;margin:auto}
+.banner{position:relative;overflow:hidden;text-align:center;padding:30px 18px 26px;border:1px solid #9a8050;border-radius:20px 20px 0 0;background:linear-gradient(130deg,#123b3b,#102b40 58%,#572c35)}
+.banner:before{content:"✦  ⚓  ✧  ⛰  ✧  ⚓  ✦";display:block;color:#d7e7e4;letter-spacing:7px;font-size:18px;margin-bottom:13px}
+.eyebrow{color:var(--gold);font-weight:800;letter-spacing:4px;font-size:.76rem}
+h1{font-family:Georgia,serif;color:#ffe2a3;font-size:clamp(30px,7vw,48px);margin:9px 0 5px;text-shadow:0 3px 12px #0008}
+.banner p{margin:0;color:#e5e9df;letter-spacing:1px;font-weight:700}
+main{background:linear-gradient(145deg,#172e3c,#102331);border:1px solid #9a8050;border-top:0;border-radius:0 0 20px 20px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 45px #0008}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--gold);font-weight:800;flex-wrap:wrap}
+.progress{height:8px;background:#344955;border-radius:8px;overflow:hidden;margin:14px 0 25px}.bar{height:100%;width:0;background:linear-gradient(90deg,#5a9a91,#f0cb82);transition:width .25s}
+.intro{text-align:center;padding:8px 0 20px}.intro h2,.result h2{color:var(--gold)}.intro p{color:var(--muted);line-height:1.75;max-width:680px;margin:14px auto 24px}
+.primary{border:0;border-radius:12px;background:linear-gradient(#b34a42,#792d35);color:#fff8ed;font-weight:850;font-size:1.04rem;padding:15px 23px;box-shadow:0 5px 0 #4c2027;cursor:pointer}.primary:active{transform:translateY(2px);box-shadow:0 3px 0 #4c2027}
+#game[hidden],#welcome[hidden]{display:none}
+.question{font-size:clamp(1.2rem,3vw,1.55rem);line-height:1.45;margin:0 0 22px;color:#fff1d1}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{min-height:68px;text-align:left;padding:14px;border:1px solid #60777d;border-radius:12px;background:#203d4b;color:var(--cream);font:inherit;cursor:pointer;line-height:1.4;transition:.15s}
+.answer:hover:not(:disabled){border-color:var(--gold);background:#2b4b58}.answer:disabled{opacity:1;cursor:default}.answer.correct{border:2px solid #80c99d;background:#174631}.answer.wrong{border:2px solid #e48e84;background:#572d34}
+.feedback{display:none;margin-top:18px;padding:15px;border-radius:12px;line-height:1.6}.feedback.show{display:block}.feedback.good{background:#174631;border:1px solid #80c99d}.feedback.bad{background:#572d34;border:1px solid #e48e84}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}.primary:disabled{opacity:.4;cursor:not-allowed}
+.result{display:none;text-align:center;padding:18px 0}.result.show{display:block}.score{font-size:clamp(2.7rem,10vw,4rem);color:var(--gold);font-weight:900}.result p{color:var(--muted);line-height:1.6}
+.share{margin-top:25px;border-top:1px solid var(--line);padding-top:18px;text-align:center}.small{font-size:.9rem;color:var(--muted)}.secondary{border:1px solid #9a8050;color:#ffe2a3;background:#203d4b;border-radius:10px;padding:11px 16px;cursor:pointer;font:inherit}
+.sources{margin-top:22px;padding-top:14px;border-top:1px solid #344955;color:#9eb0b5;font-size:.78rem;line-height:1.8;text-align:center}.sources a{color:#e4c98f}
+@media(max-width:600px){body{padding:8px}.answers{grid-template-columns:1fr}main{padding:18px}.banner{padding:25px 12px}.answer{min-height:58px}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="banner"><div class="eyebrow">VESTLAND · INNLANDET · LOKALKUNNSKAP</div><h1>BERGEN &amp; HAMAR</h1><p>Den lokale ekspertprøven · 20 krevende spørsmål</p></header>
+<main>
+<div class="meta"><span id="counter">🧭 20 spørsmål</span><span id="score">🏆 Poeng: 0</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<section class="intro" id="welcome">
+<h2>Tror du at du kjenner begge byene?</h2>
+<p>Dette er ikke en turistquiz. Her må du kunne detaljene: hanseatisk handelsstruktur, middelalderens kirkepolitikk, bybranner, jernbanehistorie, byplanlegging og lokale særtrekk. Ti spørsmål om Bergen og ti om Hamar. Noen av svaralternativene er med vilje ganske like – les nøye!</p>
+<button class="primary" id="start" type="button">Start ekspertprøven ⚓</button>
+</section>
+<section id="game" hidden>
+<h2 class="question" id="question"></h2>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="primary" id="next" type="button" disabled>Neste spørsmål →</button></div>
+</section>
+<section class="result" id="result">
+<h2>Ekspertprøven er fullført! 🏔️</h2><div class="score" id="finalScore"></div><h2 id="message"></h2><p id="details"></p>
+<button class="primary" id="restart" type="button">Ta prøven på nytt ↻</button>
+</section>
+<div class="share"><p class="small">Del lenken med familie og venner. Alle spiller på sin egen mobil og får sin egen poengsum.</p><button class="secondary" id="shareBtn" type="button">Del quizen ↗</button></div>
+<div class="sources">Faktagrunnlag: <a href="https://whc.unesco.org/en/list/59/" target="_blank" rel="noopener">UNESCO – Bryggen</a> · <a href="https://www.bergen.kommune.no/omkommunen/fakta-om-bergen/historie" target="_blank" rel="noopener">Bergen kommune</a> · <a href="https://www.kirken.no/nb-NO/bispedommer/Hamar/om%20oss%20i%20hamar%20bisped%C3%B8mme/historien/" target="_blank" rel="noopener">Hamar bispedømme</a> · <a href="https://domkirkeodden.no/domkirkeruinens-historie" target="_blank" rel="noopener">Domkirkeodden</a> · <a href="https://www.hamar.kommune.no/" target="_blank" rel="noopener">Hamar kommune</a></div>
+</main></div>
+<script>
+const questions = [
+{q:"Hvilket år opprettet Hanseatene sitt «Kontor» på Bryggen i Bergen?",a:["1248","1299","1350","1360"],c:2,e:"Hanseatene etablerte sitt kontor i Bergen i 1350. Kontoret ble ett av fire utenlandske hanseatiske kontorer."},
+{q:"Hvilken kombinasjon viser de tre andre byene som hadde et utenlandsk hanseatisk Kontor i tillegg til Bergen?",a:["Lübeck, Hamburg og Bremen","Brügge, London og Novgorod","Riga, Visby og Tallinn","Amsterdam, Antwerpen og København"],c:1,e:"De fire utenlandske kontorene lå i Bergen, Brügge, London og Novgorod. Bryggen er det eneste av disse kontorene der det fortsatt finnes bevarte bygningsspor."},
+{q:"Hvilken institusjon måtte de hanseatiske kjøpmennene i Bergen tradisjonelt sogne til?",a:["Korskirken","Domkirken","Mariakirken","Nykirken"],c:2,e:"De tyske kjøpmennene på Bryggen var knyttet til Mariakirkens menighet, som lå like bak bryggerekken."},
+{q:"Hva var den viktigste eksportvaren som hanseatene kontrollerte handelen med fra Nord-Norge via Bergen?",a:["Kobbermalm","Tørrfisk","Kvernstein","Tran og selskinn"],c:1,e:"Tørrfisk fra Nord-Norge var den sentrale handelsvaren. Hanseatene fikk kontroll over handelen gjennom privilegier fra kronen."},
+{q:"Hva skjedde med Det tyske Kontor i 1754?",a:["Det ble flyttet til Trondheim","Det ble omdannet til Det norske Kontor","Det ble slått sammen med kontoret i London","Det ble gjort om til et kongelig tollkammer"],c:1,e:"I 1754 gikk Det tyske Kontor over til Det norske Kontor. Bergen kommune og Stiftelsen Bryggen beskriver dette som et viktig skifte i handelsmiljøet."},
+{q:"Hvilken brann forklarer i stor grad den bygningsstrukturen og bebyggelsen vi ser på Bryggen i dag?",a:["Brannen i 1248","Brannen i 1476","Bybrannen i 1702","Brannen i 1916"],c:2,e:"Etter storbrannen i 1702 ble Bryggen gjenreist med den eldre tomtestrukturen og tradisjonelle byggemåter. Dagens uttrykk stammer i hovedsak fra denne gjenreisningen."},
+{q:"Hvilken hendelse i 1944 førte til store skader på takene på Bryggen og skadet Håkonshallen og Rosenkrantztårnet?",a:["En eksplosjon om bord på ammunisjonsskipet «Voorbode» i Vågen","En brann i Håkonshallen","Et alliert bombeangrep mot Fløyfjellet","En eksplosjon i festningsverkene på Nordnes"],c:0,e:"Den 20. april 1944 eksploderte det nederlandske ammunisjonsskipet «Voorbode» i Vågen. Trykkbølgen gjorde store skader i Bergen."},
+{q:"Hvilken del av Bergen ble innlemmet i kommunen i 1972 sammen med Arna, Fana og Åsane?",a:["Askøy","Laksevåg","Sotra","Os"],c:1,e:"Kommunene Arna, Fana, Laksevåg og Åsane ble slått sammen med Bergen i 1972."},
+{q:"Hvilket år åpnet Fløibanen for passasjertrafikk?",a:["1909","1912","1918","1923"],c:2,e:"Fløibanen åpnet i 1918. Bergensbanen åpnet i 1909 – to årstall som er lette å blande."},
+{q:"Hvilket år ble Bergensbanen åpnet for trafikk mellom Bergen og Kristiania?",a:["1898","1905","1909","1918"],c:2,e:"Bergensbanen åpnet i 1909. Den knyttet Vestlandet sammen med Østlandet over fjellet."},
+{q:"Når ble Hamar bispesete opprettet, og hvem var pavens utsending som kom til området i forbindelse med opprettelsen?",a:["1047 – Adam av Bremen","1152 – kardinal Nicolaus Breakspear","1184 – erkebiskop Eystein","1230 – kardinal Wilhelm av Sabina"],c:1,e:"Nicolaus Breakspear kom til Hamar i 1152. Bispesetet regnes som opprettet i 1153. Han ble senere pave Hadrian IV."},
+{q:"Hvilken beskrivelse av Hamar domkirke i middelalderen er mest presis?",a:["Den ble reist som gotisk hallkirke på 900-tallet","Den startet som romansk basilika og ble utvidet i gotisk stil på 1300-tallet","Den ble bygget som stavkirke og senere kledd med tegl","Den ble oppført etter reformasjonen som luthersk katedral"],c:1,e:"Byggingen startet etter opprettelsen av bispesetet. Kirken sto ferdig omkring 1200 som romansk basilika og ble utvidet i gotisk stil på 1300-tallet."},
+{q:"Hva skjedde på Domkirkeodden under den nordiske sjuårskrigen i 1567?",a:["Danske styrker rev domkirken for å bygge en festning","Svenske soldater sprengte bispegården, og domkirken brant","Et lynnedslag ødela kirkens vesttårn","Hamar ble beleiret av norske bondehærer"],c:1,e:"I 1567 sprengte svenske soldater den tidligere bispegården, og domkirken brant. Ruinen fikk deretter forfalle."},
+{q:"Hva heter middelalderbyen som vokste fram rundt bispesetet på Domkirkeodden?",a:["Hamar kaupang / Hamarkaupangen","Vangsvollen","Storhamarbyen","Mjøskaupangen"],c:0,e:"Hamarkaupangen var middelalderbyen rundt bispesetet. Den var et geistlig og administrativt sentrum ved Mjøsa."},
+{q:"Hvilken påstand om Hamars bystatus er riktig?",a:["Hamar fikk kjøpstadsrettigheter i 1814","Hamar ble etablert på nytt som kjøpstad i 1849","Hamar fikk bystatus først i 1864","Hamar har hatt ubrutt bystatus siden vikingtiden"],c:1,e:"Den moderne byen Hamar ble etablert i 1849 og fikk kjøpstadsrettigheter. Middelalderbyen på Domkirkeodden var da for lengst forlatt."},
+{q:"Hvilken jernbaneforbindelse kom til Hamar i 1862?",a:["Dovrebanen","Rørosbanen / Hamar–Grundsetbanen","Gjøvikbanen","Kongsvingerbanen"],c:1,e:"Hamar–Grundsetbanen åpnet i 1862 og ble en viktig forbindelse nordover mot Østerdalen. Hamar ble et jernbaneknutepunkt."},
+{q:"Hva var Sagatun, som åpnet på Hamar i 1864?",a:["Norges første folkehøgskole","Det første offentlige biblioteket på Hedmarken","En lærerskole for prestedøtre","En landbrukshøgskole"],c:0,e:"Sagatun var Norges første folkehøgskole. Den åpnet i 1864 og bidro til Hamars rolle som skole- og kunnskapsby."},
+{q:"Hvem tegnet den moderne vernebygningen av glass og stål over domkirkeruinene, Hamardomen?",a:["Sverre Fehn","Kjell Lund","Arnstein Arneberg","Christian Norberg-Schulz"],c:1,e:"Vernebygget ble tegnet av arkitekt Kjell Lund (Lund & Slaatto) og sto ferdig i 1998."},
+{q:"Hvilken arkitekt tegnet Hamars karakteristiske byplan med rutenett og store torg?",a:["Christian Balle Røyem","Georg Andreas Bull","Heinrich Ernst Schirmer","Jacob Wilhelm Nordan"],c:0,e:"Ingeniøroffiseren Christian Balle Røyem tegnet byplanen. Den stedstilpassede kvadraturen preger fortsatt Hamar sentrum."},
+{q:"Hva var Vikingskipet opprinnelig bygget for?",a:["Verdensmesterskapet på ski i 1991","Vinter-OL på Lillehammer i 1994, særlig hurtigløp på skøyter","Som innendørs fotballarena for HamKam","Som ro- og padlearena for Mjøsa"],c:1,e:"Vikingskipet ble bygget som skøytearena til vinter-OL i 1994. Hallen åpnet i 1993 og er kjent for den karakteristiske skipsskrogformen."}
+];
+document.addEventListener("DOMContentLoaded",()=>{
+let index=0,points=0,locked=false;
+const el=id=>document.getElementById(id),welcome=el("welcome"),game=el("game"),result=el("result"),next=el("next");
+function top(){el("counter").textContent="🧭 Spørsmål "+(index+1)+" av "+questions.length;el("score").textContent="🏆 Poeng: "+points;el("bar").style.width=(index/questions.length*100)+"%";}
+function begin(){index=0;points=0;welcome.hidden=true;result.classList.remove("show");game.hidden=false;render();}
+function render(){locked=false;top();const q=questions[index];el("question").textContent=q.q;const box=el("answers");box.replaceChildren();el("feedback").className="feedback";el("feedback").textContent="";next.disabled=true;next.textContent=index===questions.length-1?"Se resultatet →":"Neste spørsmål →";q.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=String.fromCharCode(65+i)+") "+answer;b.addEventListener("click",()=>choose(i));box.appendChild(b);});}
+function choose(choice){if(locked)return;locked=true;const q=questions[index];Array.from(el("answers").children).forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");if(i===choice&&choice!==q.c)b.classList.add("wrong");});const ok=choice===q.c;if(ok)points++;el("score").textContent="🏆 Poeng: "+points;const f=el("feedback");f.className="feedback show "+(ok?"good":"bad");f.textContent=(ok?"✓ Helt riktig! ":"✕ Ikke helt. ")+q.e;next.disabled=false;}
+function finish(){game.hidden=true;result.classList.add("show");el("bar").style.width="100%";el("counter").textContent="🧭 Fullført!";el("finalScore").textContent=points+" / "+questions.length;el("message").textContent=points>=19?"Lokalhistorisk orakel – imponerende!":points>=16?"Du er en ekte lokalekspert!":points>=13?"Sterk innsats – du kan byene godt.":points>=10?"Godt over middels, men her var det detaljer!":points>=6?"Du har litt å lese deg opp på – på'n igjen!":"Her trengs en grundig byvandring og litt lesing!";el("details").textContent="Du fikk "+points+" av "+questions.length+" riktige ("+Math.round(points/questions.length*100)+" %). Hver oppgave gir ett poeng.";}
+function goNext(){if(!locked)return;index++;if(index===questions.length)finish();else render();}
+el("start").addEventListener("click",begin);next.addEventListener("click",goNext);el("restart").addEventListener("click",begin);
+el("shareBtn").addEventListener("click",async()=>{const data={title:"Bergen & Hamar – den lokale ekspertprøven",text:"20 krevende spørsmål om Bergen og Hamar. Test deg!",url:location.href};if(navigator.share){try{await navigator.share(data);}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);alert("Lenken er kopiert!");}catch(e){window.prompt("Kopier lenken:",location.href);}}});
+});
+</script>
+</body></html>
